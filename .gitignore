@@ -1,0 +1,6 @@
+_site/
+__pycache__/
+.DS_Store
+/README*
+/AGENTS.md
+/docs/

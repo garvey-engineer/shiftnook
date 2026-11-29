@@ -1,0 +1,49 @@
+name: Deploy ShiftNook Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out website source
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Build and validate static website
+        env:
+          SUPPORT_EMAIL: ${{ vars.SUPPORT_EMAIL || 'garvey.engineer@outlook.com' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://garvey-engineer.github.io/shiftnook' }}
+          LEGAL_NAME: ${{ vars.LEGAL_NAME || 'Garvey' }}
+        run: python3 scripts/build-site.py
+      - name: Upload website only
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"
+     viewBox="0 0 1254 1254" role="img" aria-labelledby="sn-title"
+     preserveAspectRatio="xMidYMid meet">
+  <title id="sn-title">ShiftNook</title>
+  <rect id="sn-background" width="1254" height="1254" fill="#7253BA"/>
+  <path id="sn-body" fill="#F7F7F1"
+        d="M 481 293 H 907 C 929 293 946 309 946 331 V 374 C 946 419 912 454 859 454 H 611 C 518 454 451 513 451 602 V 621 C 457 609 464 600 475 591 L 583 513 C 600 500 615 497 640 497 H 699 C 862 497 962 579 962 700 V 756 C 962 875 889 964 777 964 H 339 C 316 964 298 946 298 922 V 872 C 298 820 344 777 399 777 H 662 C 702 777 730 754 730 715 V 663 C 730 642 723 633 707 624 L 636 584 C 621 576 605 576 590 585 L 530 627 C 518 635 513 644 513 660 V 734 H 486 C 378 734 292 652 292 541 L 291 484 C 291 378 377 293 481 293 Z"/>
+  <path id="sn-accent" fill="#CCB5F5"
+        d="M 707 624 L 768 657 C 805 680 823 720 823 774 C 823 874 738 957 627 964 H 339 C 316 964 298 946 298 922 V 872 C 298 820 344 777 399 777 H 662 C 702 777 730 754 730 715 V 663 C 730 642 723 633 707 624 Z"/>
+</svg>
